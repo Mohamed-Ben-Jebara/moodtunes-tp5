@@ -19,3 +19,19 @@ body.dark footer {
     border: none;
     border-radius: 8px;
 }
+
+.hidden {
+    display: none;
+  }
+  
+  #playlist li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  
+  .delete-btn {
+    margin-left: 12px;
+    cursor: pointer;
+  }
