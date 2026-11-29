@@ -18,3 +18,20 @@ themeBtn.addEventListener("click", function () {
     themeBtn.textContent = "🌙 Mode nuit";
   }
 });
+
+// Exercice 1.3 : Compteur d'humeur
+
+let moodCount = 0;
+
+const moodCountSpan = document.getElementById("mood-count");
+
+function incrementMoodCount() {
+  moodCount++;
+
+  moodCountSpan.textContent = moodCount;
+
+  if (moodCount > 5) {
+    console.log("Tu changes d'humeur beaucoup aujourd'hui ! 🎭");
+  }
+}
+btn.addEventListener("click", incrementMoodCount);
