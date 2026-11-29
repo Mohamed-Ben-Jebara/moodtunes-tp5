@@ -1,4 +1,4 @@
-/*exercice 1.1*/
+// Exercice 1.1
 const subtitle = document.getElementById("subtitle");
 subtitle.textContent = "Sélectionne ton humeur pour découvrir ta playlist ! 🎧";
 subtitle.style.color = "#7C3AED";
@@ -73,7 +73,7 @@ const moods = [
 ];
 
 // 2. Récupérer le div qui contient les boutons
-const moodButtons = document.getElementById("mood-buttons");
+const moodButton = document.getElementById("mood-buttons");
 
 // 3. Parcourir le tableau
 moods.forEach(function (mood) {
@@ -93,5 +93,64 @@ moods.forEach(function (mood) {
   btn.addEventListener("click", incrementMoodCount);
 
   // Insérer le bouton dans le div
-  moodButtons.appendChild(btn);
+  moodButton.appendChild(btn);
+});
+
+//Exercice 2.2 – Afficher la playlist
+
+const playlists = {
+  "Bangers & Summer Hits": [
+    "Dua Lipa - Levitating",
+    "Pharrell Williams - Happy",
+    "Katy Perry - Roar",
+  ],
+  "Slow & Chill Vibes": [
+    "Adele - Someone Like You",
+    "Billie Eilish - lovely",
+    "Coldplay - Fix You",
+  ],
+  "Workout Power Mix": [
+    "Eminem - Lose Yourself",
+    "Survivor - Eye of the Tiger",
+    "Kanye West - Stronger",
+  ],
+  "Zen & Lofi Beats": [
+    "Nujabes - Feather",
+    "Jinsang - Affection",
+    "Lofi Girl - Midnight Study",
+  ],
+  "Love Songs Forever": [
+    "Ed Sheeran - Perfect",
+    "John Legend - All of Me",
+    "Bruno Mars - Just the Way You Are",
+  ],
+};
+
+const playlistSection = document.getElementById("playlist-section");
+const playlistTitle = document.getElementById("playlist-title");
+const playlistList = document.getElementById("playlist");
+const moodButtons = document.querySelectorAll("#mood-buttons button");
+
+moodButtons.forEach((btn) => {
+  btn.addEventListener("click", function () {
+    // 17. Récupérer le nom de la playlist depuis data-playlist
+    const playlistName = btn.getAttribute("data-playlist");
+
+    // 18. Mettre à jour le h2 #playlist-title
+    playlistTitle.textContent = `🎵 Ta playlist : ${playlistName}`;
+
+    // 19. Vider la liste ul#playlist avant d'ajouter les nouvelles chansons
+    playlistList.innerHTML = "";
+
+    // 20. Créer un <li> pour chaque chanson et l'ajouter à #playlist
+    const songs = playlists[playlistName] || [];
+    songs.forEach((song) => {
+      const li = document.createElement("li");
+      li.textContent = song;
+      playlistList.appendChild(li);
+    });
+
+    // 21. Retirer la classe hidden de #playlist-section
+    playlistSection.classList.remove("hidden");
+  });
 });
