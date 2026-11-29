@@ -1,0 +1,21 @@
+/* Mode nuit */
+body.dark {
+    background-color: #1e1e2e;
+    color: white;
+}
+
+/* Les sections en mode nuit */
+body.dark main,
+body.dark header,
+body.dark footer {
+    background-color: #2b2b3c;
+    color: white;
+}
+
+/* Bouton Mode nuit */
+#theme-btn {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+}
