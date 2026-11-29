@@ -35,3 +35,63 @@ function incrementMoodCount() {
   }
 }
 btn.addEventListener("click", incrementMoodCount);
+
+// Exercice 2.1 : Les boutons d'humeur
+
+// 1. Tableau des humeurs
+const moods = [
+  {
+    emoji: "😄",
+    label: "Joyeux",
+    color: "#FEF08A",
+    playlist: "Bangers & Summer Hits",
+  },
+  {
+    emoji: "😢",
+    label: "Mélancolique",
+    color: "#BFDBFE",
+    playlist: "Slow & Chill Vibes",
+  },
+  {
+    emoji: "💪",
+    label: "Motivé",
+    color: "#BBF7D0",
+    playlist: "Workout Power Mix",
+  },
+  {
+    emoji: "😤",
+    label: "Stressé",
+    color: "#FED7AA",
+    playlist: "Zen & Lofi Beats",
+  },
+  {
+    emoji: "🥰",
+    label: "Amoureux",
+    color: "#FBCFE8",
+    playlist: "Love Songs Forever",
+  },
+];
+
+// 2. Récupérer le div qui contient les boutons
+const moodButtons = document.getElementById("mood-buttons");
+
+// 3. Parcourir le tableau
+moods.forEach(function (mood) {
+  // Créer un bouton
+  const btn = document.createElement("button");
+
+  // Ajouter emoji + label
+  btn.textContent = mood.emoji + " " + mood.label;
+
+  // Appliquer la couleur
+  btn.style.backgroundColor = mood.color;
+
+  // Ajouter data-playlist
+  btn.setAttribute("data-playlist", mood.playlist);
+
+  // Ajouter le compteur (Exercice 1.3)
+  btn.addEventListener("click", incrementMoodCount);
+
+  // Insérer le bouton dans le div
+  moodButtons.appendChild(btn);
+});
