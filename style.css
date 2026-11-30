@@ -1,51 +1,170 @@
-/* Mode nuit */
-body.dark {
-    background-color: #1e1e2e;
-    color: white;
+/* Exercice 1.1 : Animation simple au choix pour le header */
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Les sections en mode nuit */
-body.dark main,
-body.dark header,
-body.dark footer {
-    background-color: #2b2b3c;
-    color: white;
+.animated {
+  animation: fadeSlideDown 0.5s ease-out;
 }
 
-/* Bouton Mode nuit */
-#theme-btn {
-    padding: 10px 20px;
-    cursor: pointer;
-    border: none;
-    border-radius: 8px;
+/* Base & mise en page générale */
+* {
+  box-sizing: border-box;
 }
 
-.hidden {
-    display: none;
-  }
-  
-  #playlist li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  
-  .delete-btn {
-    margin-left: 12px;
-    cursor: pointer;
-  }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f4f4f9;
+  color: #1e1e2e;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
 
-  /* Exercice 4.1 : Bouton d'humeur actif */
+/* Délimitation claire des sections */
+header,
+main > section,
+footer {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  padding: 20px 24px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+header {
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+#subtitle {
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+footer {
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Boutons et champs de saisie */
+button {
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #e2e8f0;
+  color: #1e1e2e;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+input[type="text"] {
+  padding: 9px 12px;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1e1e2e;
+}
+
+#search-input {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+#add-song-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#song-input {
+  flex: 1 1 220px;
+}
+
+#add-btn {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* Boutons d'humeur & bouton Surprise */
+#mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 #mood-buttons button {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   border: 2px solid transparent;
 }
 
+/* Exercice 4.1 : Bouton d'humeur actif */
 #mood-buttons button.selected {
   border: 3px solid #1e1e2e;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
   transform: translateY(-2px) scale(1.03);
+}
+
+#surpriseBtn {
+  background-color: #ede9fe;
+  color: #4c1d95;
+}
+
+/* Liste de lecture & bouton de suppression */
+#playlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#playlist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.delete-btn {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+#feedback-msg {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-weight: 600;
 }
 
 /* Exercice 4.1 : Apparition douce de la section playlist */
@@ -55,15 +174,45 @@ body.dark footer {
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-#playlist-section.hidden {
+.hidden {
   display: none;
-  opacity: 0;
-  transform: translateY(10px);
 }
 
 /* Exercice 4.2 : Focus clavier visible */
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #7C3AED;
+  outline: 3px solid #7c3aed;
   outline-offset: 2px;
+}
+
+/* Exercice 1.2 : Mode nuit */
+body.dark {
+  background-color: #14141f;
+  color: #f8fafc;
+}
+
+body.dark header,
+body.dark main > section,
+body.dark footer {
+  background-color: #232336;
+  color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body.dark input[type="text"] {
+  background-color: #1a1a29;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+body.dark #playlist li {
+  background-color: #2e2e46;
+}
+
+body.dark #mood-buttons button {
+  color: #1e1e2e;
+}
+
+body.dark #mood-buttons button.selected {
+  border-color: #ffffff;
 }
