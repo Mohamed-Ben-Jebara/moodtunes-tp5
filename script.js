@@ -177,3 +177,44 @@ addBtn.addEventListener("click", function () {
     showMessage("Veuillez saisir une chanson !", "red");
   }
 });
+
+// Exercice 3.2 : Filtre de recherche
+
+const searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input", function () {
+  let searchValue = searchInput.value.toLowerCase();
+
+  let songs = playlist.querySelectorAll("li");
+
+  let found = 0;
+
+  songs.forEach(function (song) {
+    let songName = song.textContent.toLowerCase();
+
+    if (songName.includes(searchValue)) {
+      song.style.display = "";
+
+      found++;
+    } else {
+      song.style.display = "none";
+    }
+  });
+
+  if (found === 0 && searchValue !== "") {
+    feedbackMsg.textContent = "Aucune chanson trouvée 😢";
+  } else {
+    feedbackMsg.textContent = "";
+  }
+});
+// Exercice 3.3 : Bonus Surprise
+
+const surpriseBtn = document.getElementById("surpriseBtn");
+
+surpriseBtn.addEventListener("click", function () {
+  const randomIndex = Math.floor(Math.random() * moods.length);
+
+  moodButtons[randomIndex].click();
+});
+
+
