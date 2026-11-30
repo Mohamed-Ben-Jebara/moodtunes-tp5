@@ -174,3 +174,12 @@ searchInput.addEventListener("input", function () {
     feedbackMsg.textContent = "";
   }
 });
+// Exercice 3.3 : Bonus Surprise
+
+const surpriseBtn = document.getElementById("surpriseBtn");
+
+surpriseBtn.addEventListener("click", function () {
+  const randomIndex = Math.floor(Math.random() * moods.length);
+
+  moodButtons[randomIndex].click();
+});
