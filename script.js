@@ -76,22 +76,25 @@ moods.forEach(function (mood) {
   moodButton.appendChild(btn);
 });
 
-// Exercice 2.3 — Supprimer une chanson
+// Références partagées du DOM
 const feedbackMsg = document.getElementById("feedback-msg");
+const playlistSection = document.getElementById("playlist-section");
+const playlistTitle = document.getElementById("playlist-title");
+const playlistList = document.getElementById("playlist");
+const searchInput = document.getElementById("search-input");
 
-function ajouterBoutonSuppression(li, songName) {
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "X";
-  deleteBtn.classList.add("delete-btn");
+let feedbackTimeout;
 
-  deleteBtn.addEventListener("click", function () {
-    feedbackMsg.textContent = `Oups, "${songName}" a été supprimée de la playlist ! 🗑️`;
-    feedbackMsg.style.color = "#DC2626";
-    li.remove();
-  });
+function showMessage(message, color) {
+  clearTimeout(feedbackTimeout);
+  feedbackMsg.textContent = message;
+  feedbackMsg.style.color = color;
 
-  li.appendChild(deleteBtn);
+  feedbackTimeout = setTimeout(function () {
+    feedbackMsg.textContent = "";
+  }, 3000);
 }
+
 
 // Exercice 2.2 – Afficher la playlist
 const playlists = {
@@ -122,9 +125,6 @@ const playlists = {
   ],
 };
 
-const playlistSection = document.getElementById("playlist-section");
-const playlistTitle = document.getElementById("playlist-title");
-const playlistList = document.getElementById("playlist");
 const moodButtons = document.querySelectorAll("#mood-buttons button");
 
 moodButtons.forEach((btn) => {
@@ -132,46 +132,54 @@ moodButtons.forEach((btn) => {
     const playlistName = btn.getAttribute("data-playlist");
     playlistTitle.textContent = `🎵 Ta playlist : ${playlistName}`;
     playlistList.innerHTML = "";
+    searchInput.value = "";
 
     const songs = playlists[playlistName] || [];
     songs.forEach((song) => {
-      const li = document.createElement("li");
-      li.textContent = song;
-      ajouterBoutonSuppression(li, song); // Ajoute le bouton "X" à chaque chanson
-      playlistList.appendChild(li);
+      playlistList.appendChild(creerItemChanson(song));
     });
 
     playlistSection.classList.remove("hidden");
   });
 });
 
-// Exercice 3.1 : Ajouter une chanson
+// Exercice 2.3 — Supprimer une chanson
+function ajouterBoutonSuppression(li, songName) {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "X";
+  deleteBtn.classList.add("delete-btn");
 
-const songInput = document.getElementById("song-input");
-const addBtn = document.getElementById("add-btn");
-const feedbackMsg = document.getElementById("feedback-msg");
-const playlist = document.getElementById("playlist");
+  deleteBtn.addEventListener("click", function () {
+    showMessage(`Oups, "${songName}" a été supprimée de la playlist ! 🗑️`, "#DC2626");
+    li.remove();
+  });
 
-function showMessage(message, color) {
-  feedbackMsg.textContent = message;
-  feedbackMsg.style.color = color;
-
-  setTimeout(function () {
-    feedbackMsg.textContent = "";
-  }, 3000);
+  li.appendChild(deleteBtn);
 }
 
+function creerItemChanson(songName) {
+  const li = document.createElement("li");
+  const titleSpan = document.createElement("span");
+  titleSpan.classList.add("song-title");
+  titleSpan.textContent = songName;
+
+  li.appendChild(titleSpan);
+  ajouterBoutonSuppression(li, songName);
+  return li;
+}
+
+
+// Exercice 3.1 : Ajouter une chanson
+const songInput = document.getElementById("song-input");
+const addBtn = document.getElementById("add-btn");
+
 addBtn.addEventListener("click", function () {
-  let song = songInput.value.trim();
+  const song = songInput.value.trim();
 
   if (song !== "") {
-    let li = document.createElement("li");
-
-    li.textContent = song;
-
-    playlist.appendChild(li);
+    playlistList.appendChild(creerItemChanson(song));
+    playlistSection.classList.remove("hidden");
     songInput.value = "";
-
     showMessage("Chanson ajoutée avec succès ! 🎵", "green");
   } else {
     showMessage("Veuillez saisir une chanson !", "red");
@@ -179,42 +187,35 @@ addBtn.addEventListener("click", function () {
 });
 
 // Exercice 3.2 : Filtre de recherche
-
-const searchInput = document.getElementById("search-input");
-
 searchInput.addEventListener("input", function () {
-  let searchValue = searchInput.value.toLowerCase();
-
-  let songs = playlist.querySelectorAll("li");
-
+  const searchValue = searchInput.value.trim().toLowerCase();
+  const items = playlistList.querySelectorAll("li");
   let found = 0;
 
-  songs.forEach(function (song) {
-    let songName = song.textContent.toLowerCase();
+  items.forEach(function (item) {
+    const titleEl = item.querySelector(".song-title");
+    const songName = (titleEl ? titleEl.textContent : item.textContent).toLowerCase();
 
     if (songName.includes(searchValue)) {
-      song.style.display = "";
-
+      item.style.display = "";
       found++;
     } else {
-      song.style.display = "none";
+      item.style.display = "none";
     }
   });
 
   if (found === 0 && searchValue !== "") {
     feedbackMsg.textContent = "Aucune chanson trouvée 😢";
-  } else {
+    feedbackMsg.style.color = "";
+  } else if (feedbackMsg.textContent === "Aucune chanson trouvée 😢") {
     feedbackMsg.textContent = "";
   }
 });
-// Exercice 3.3 : Bonus Surprise
 
+// Exercice 3.3 : Bonus Surprise
 const surpriseBtn = document.getElementById("surpriseBtn");
 
 surpriseBtn.addEventListener("click", function () {
   const randomIndex = Math.floor(Math.random() * moods.length);
-
   moodButtons[randomIndex].click();
 });
-
-
