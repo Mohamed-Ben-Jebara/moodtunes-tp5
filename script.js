@@ -154,3 +154,33 @@ moodButtons.forEach((btn) => {
     playlistSection.classList.remove("hidden");
   });
 });
+
+//Exercice 2.3 — Supprimer une chanson
+
+const feedbackMsg = document.getElementById("feedback-msg");
+
+// Fonction utilitaire pour ajouter le bouton "X" à un <li> existant
+function ajouterBoutonSuppression(li, songName) {
+  // 22. Créer un bouton "X" à droite de la chanson
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "X";
+  deleteBtn.classList.add("delete-btn");
+
+  // 23 & 24. Supprimer le <li> au clic + afficher un message rigolo dans le DOM
+  deleteBtn.addEventListener("click", function () {
+    feedbackMsg.textContent = `Oups, "${songName}" a été supprimée de la playlist ! 🗑️`;
+    feedbackMsg.style.color = "#DC2626";
+
+    // Supprime l'élément <li> parent du bouton cliqué
+    li.remove();
+  });
+
+  li.appendChild(deleteBtn);
+}
+
+// Exemple d'application sur tous les <li> déjà présents dans #playlist
+const existingItems = document.querySelectorAll("#playlist li");
+existingItems.forEach((li) => {
+  const songName = li.textContent.trim();
+  ajouterBoutonSuppression(li, songName);
+});
