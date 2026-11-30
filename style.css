@@ -60,3 +60,10 @@ body.dark footer {
   opacity: 0;
   transform: translateY(10px);
 }
+
+/* Exercice 4.2 : Focus clavier visible */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #7C3AED;
+  outline-offset: 2px;
+}
