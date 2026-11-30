@@ -1,4 +1,4 @@
-// Exercice 1.1
+// Exercice 1.1 : Premiers pas
 const subtitle = document.getElementById("subtitle");
 subtitle.textContent = "Sélectionne ton humeur pour découvrir ta playlist ! 🎧";
 subtitle.style.color = "#7C3AED";
@@ -31,7 +31,7 @@ function incrementMoodCount() {
   }
 }
 
-// Exercice 2.1 : Les boutons d'humeur
+// Exercice 2.1 : Les boutons d'humeur + Exercice 4.2 (Accessibilité)
 const moods = [
   {
     emoji: "😄",
@@ -72,6 +72,10 @@ moods.forEach(function (mood) {
   btn.textContent = mood.emoji + " " + mood.label;
   btn.style.backgroundColor = mood.color;
   btn.setAttribute("data-playlist", mood.playlist);
+  btn.setAttribute(
+    "aria-label",
+    `Humeur ${mood.label} : afficher la playlist ${mood.playlist}`
+  );
   btn.addEventListener("click", incrementMoodCount);
   moodButton.appendChild(btn);
 });
@@ -95,14 +99,18 @@ function showMessage(message, color) {
   }, 3000);
 }
 
-// Exercice 2.3 — Supprimer une chanson
+// Exercice 2.3 : Supprimer une chanson
 function ajouterBoutonSuppression(li, songName) {
   const deleteBtn = document.createElement("button");
   deleteBtn.textContent = "X";
   deleteBtn.classList.add("delete-btn");
+  deleteBtn.setAttribute("aria-label", `Supprimer ${songName}`);
 
   deleteBtn.addEventListener("click", function () {
-    showMessage(`Oups, "${songName}" a été supprimée de la playlist ! 🗑️`, "#DC2626");
+    showMessage(
+      `Oups, "${songName}" a été supprimée de la playlist ! 🗑️`,
+      "#DC2626"
+    );
     li.remove();
   });
 
@@ -120,7 +128,7 @@ function creerItemChanson(songName) {
   return li;
 }
 
-// Exercice 2.2 – Afficher la playlist + Exercice 4.1 (CSS dynamique)
+// Exercice 2.2 : Afficher la playlist + Exercice 4.1 (CSS dynamique)
 const playlists = {
   "Bangers & Summer Hits": [
     "Dua Lipa - Levitating",
@@ -153,7 +161,7 @@ const moodButtons = document.querySelectorAll("#mood-buttons button");
 
 moodButtons.forEach((btn) => {
   btn.addEventListener("click", function () {
-    // 32 & 33. Un seul bouton actif à la fois avec la classe .selected
+    // Un seul bouton actif à la fois avec la classe .selected
     moodButtons.forEach((otherBtn) => {
       otherBtn.classList.remove("selected");
     });
@@ -169,7 +177,7 @@ moodButtons.forEach((btn) => {
       playlistList.appendChild(creerItemChanson(song));
     });
 
-    // 34. Afficher #playlist-section avec une transition douce
+    // Afficher #playlist-section avec une transition douce
     playlistSection.classList.remove("hidden");
     playlistSection.style.opacity = "0";
     playlistSection.style.transform = "translateY(10px)";
@@ -205,7 +213,9 @@ searchInput.addEventListener("input", function () {
 
   items.forEach(function (item) {
     const titleEl = item.querySelector(".song-title");
-    const songName = (titleEl ? titleEl.textContent : item.textContent).toLowerCase();
+    const songName = (
+      titleEl ? titleEl.textContent : item.textContent
+    ).toLowerCase();
 
     if (songName.includes(searchValue)) {
       item.style.display = "";

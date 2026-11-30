@@ -10,7 +10,9 @@
     <header id="header">
       <h1>🎵 MoodTunes</h1>
       <p id="subtitle">Dis-moi comment tu vas, je te fais une playlist !</p>
-      <button id="theme-btn">🌙 Mode nuit</button>
+      <button id="theme-btn" aria-label="Basculer entre le mode nuit et le mode jour">
+        🌙 Mode nuit
+      </button>
     </header>
     <main id="app">
       <section id="mood-selector">
@@ -20,7 +22,9 @@
           <!-- Les boutons seront ajoutés ici -->
         </div>
 
-        <button id="surpriseBtn">🎲 Surprise !</button>
+        <button id="surpriseBtn" aria-label="Choisir une humeur au hasard">
+          🎲 Surprise !
+        </button>
       </section>
       <section id="playlist-section" class="hidden">
         <h2 id="playlist-title"></h2>
@@ -29,6 +33,7 @@
           type="text"
           id="search-input"
           placeholder="🔍 Rechercher une chanson..."
+          aria-label="Rechercher une chanson dans la playlist"
         />
 
         <ul id="playlist"></ul>
@@ -36,10 +41,17 @@
       <section id="custom-section">
         <h2>Ajoute ta propre chanson 🎤</h2>
         <div id="add-song-form">
-          <input type="text" id="song-input" placeholder="Titre - Artiste" />
-          <button id="add-btn">Ajouter</button>
+          <input
+            type="text"
+            id="song-input"
+            placeholder="Titre - Artiste"
+            aria-label="Titre et artiste de la chanson à ajouter"
+          />
+          <button id="add-btn" aria-label="Ajouter la chanson à la playlist">
+            Ajouter
+          </button>
         </div>
-        <p id="feedback-msg"></p>
+        <p id="feedback-msg" aria-live="polite"></p>
       </section>
     </main>
     <footer id="footer">
