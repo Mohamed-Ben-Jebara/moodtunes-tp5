@@ -144,3 +144,33 @@ moodButtons.forEach((btn) => {
     playlistSection.classList.remove("hidden");
   });
 });
+
+// Exercice 3.2 : Filtre de recherche
+
+const searchInput = document.getElementById("search-input");
+
+searchInput.addEventListener("input", function () {
+  let searchValue = searchInput.value.toLowerCase();
+
+  let songs = playlist.querySelectorAll("li");
+
+  let found = 0;
+
+  songs.forEach(function (song) {
+    let songName = song.textContent.toLowerCase();
+
+    if (songName.includes(searchValue)) {
+      song.style.display = "";
+
+      found++;
+    } else {
+      song.style.display = "none";
+    }
+  });
+
+  if (found === 0 && searchValue !== "") {
+    feedbackMsg.textContent = "Aucune chanson trouvée 😢";
+  } else {
+    feedbackMsg.textContent = "";
+  }
+});
