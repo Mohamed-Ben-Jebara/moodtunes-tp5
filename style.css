@@ -35,3 +35,28 @@ body.dark footer {
     margin-left: 12px;
     cursor: pointer;
   }
+
+  /* Exercice 4.1 : Bouton d'humeur actif */
+#mood-buttons button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border: 2px solid transparent;
+}
+
+#mood-buttons button.selected {
+  border: 3px solid #1e1e2e;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Exercice 4.1 : Apparition douce de la section playlist */
+#playlist-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#playlist-section.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+}
