@@ -95,8 +95,32 @@ function showMessage(message, color) {
   }, 3000);
 }
 
+// Exercice 2.3 — Supprimer une chanson
+function ajouterBoutonSuppression(li, songName) {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "X";
+  deleteBtn.classList.add("delete-btn");
 
-// Exercice 2.2 – Afficher la playlist
+  deleteBtn.addEventListener("click", function () {
+    showMessage(`Oups, "${songName}" a été supprimée de la playlist ! 🗑️`, "#DC2626");
+    li.remove();
+  });
+
+  li.appendChild(deleteBtn);
+}
+
+function creerItemChanson(songName) {
+  const li = document.createElement("li");
+  const titleSpan = document.createElement("span");
+  titleSpan.classList.add("song-title");
+  titleSpan.textContent = songName;
+
+  li.appendChild(titleSpan);
+  ajouterBoutonSuppression(li, songName);
+  return li;
+}
+
+// Exercice 2.2 – Afficher la playlist + Exercice 4.1 (CSS dynamique)
 const playlists = {
   "Bangers & Summer Hits": [
     "Dua Lipa - Levitating",
@@ -129,6 +153,12 @@ const moodButtons = document.querySelectorAll("#mood-buttons button");
 
 moodButtons.forEach((btn) => {
   btn.addEventListener("click", function () {
+    // 32 & 33. Un seul bouton actif à la fois avec la classe .selected
+    moodButtons.forEach((otherBtn) => {
+      otherBtn.classList.remove("selected");
+    });
+    btn.classList.add("selected");
+
     const playlistName = btn.getAttribute("data-playlist");
     playlistTitle.textContent = `🎵 Ta playlist : ${playlistName}`;
     playlistList.innerHTML = "";
@@ -139,35 +169,16 @@ moodButtons.forEach((btn) => {
       playlistList.appendChild(creerItemChanson(song));
     });
 
+    // 34. Afficher #playlist-section avec une transition douce
     playlistSection.classList.remove("hidden");
+    playlistSection.style.opacity = "0";
+    playlistSection.style.transform = "translateY(10px)";
+    requestAnimationFrame(() => {
+      playlistSection.style.opacity = "1";
+      playlistSection.style.transform = "translateY(0)";
+    });
   });
 });
-
-// Exercice 2.3 — Supprimer une chanson
-function ajouterBoutonSuppression(li, songName) {
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "X";
-  deleteBtn.classList.add("delete-btn");
-
-  deleteBtn.addEventListener("click", function () {
-    showMessage(`Oups, "${songName}" a été supprimée de la playlist ! 🗑️`, "#DC2626");
-    li.remove();
-  });
-
-  li.appendChild(deleteBtn);
-}
-
-function creerItemChanson(songName) {
-  const li = document.createElement("li");
-  const titleSpan = document.createElement("span");
-  titleSpan.classList.add("song-title");
-  titleSpan.textContent = songName;
-
-  li.appendChild(titleSpan);
-  ajouterBoutonSuppression(li, songName);
-  return li;
-}
-
 
 // Exercice 3.1 : Ajouter une chanson
 const songInput = document.getElementById("song-input");
