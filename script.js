@@ -145,6 +145,39 @@ moodButtons.forEach((btn) => {
   });
 });
 
+// Exercice 3.1 : Ajouter une chanson
+
+const songInput = document.getElementById("song-input");
+const addBtn = document.getElementById("add-btn");
+const feedbackMsg = document.getElementById("feedback-msg");
+const playlist = document.getElementById("playlist");
+
+function showMessage(message, color) {
+  feedbackMsg.textContent = message;
+  feedbackMsg.style.color = color;
+
+  setTimeout(function () {
+    feedbackMsg.textContent = "";
+  }, 3000);
+}
+
+addBtn.addEventListener("click", function () {
+  let song = songInput.value.trim();
+
+  if (song !== "") {
+    let li = document.createElement("li");
+
+    li.textContent = song;
+
+    playlist.appendChild(li);
+    songInput.value = "";
+
+    showMessage("Chanson ajoutée avec succès ! 🎵", "green");
+  } else {
+    showMessage("Veuillez saisir une chanson !", "red");
+  }
+});
+
 // Exercice 3.2 : Filtre de recherche
 
 const searchInput = document.getElementById("search-input");
@@ -183,3 +216,5 @@ surpriseBtn.addEventListener("click", function () {
 
   moodButtons[randomIndex].click();
 });
+
+
